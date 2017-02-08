@@ -61,3 +61,43 @@ Other commands:
 
 * Remove your current virtual environment: `$ rmvirtualenv environment_name`
 * Show a list of environments: `$ workon`
+
+4 Setting up the MetPetDB interface
+If you have created a virtual environment for MetpetDB interface and you have not yet fooled around with its setting and packages, start the virtual environment: `$ workon environment_name`
+
+If you are not sure, create a new clean virtual environment:
+```
+# Deleting the previous virtual env is optional
+# $ rmvirtualenv environment_name #(env name was "metpetdb" if you strictly follow the instruction)
+
+$ mkvirtualenv metpetdb
+$ workon metpetdb
+```
+Create a directory for the project:
+```
+$ mkdir metpetdb
+$ cd metpetdb
+```
+Under metpetdb directory, where place the secret “app_variables.env” file that points to the API server, containing:
+```
+API_HOST=<api-host-location> (e.g http://54.164.222.32)
+SECRET_KEY=qqqqqqqqqqjjhuk8jl9l99l9l;;0o0o;0'0'
+```
+Clone the interface code from GitHub:
+```
+$ sudo apt-get install git -y && git clone https://github.com/metpetdb/interface_v2.git
+```
+Install required dependencies for the interface:
+```
+$ cd metpetdb_interface
+$ pip install -r requirements_new_ubuntu_14.04.txt
+```
+If you get an error when accessing edit/add samples/subsamples/chemical analyses, install the latest version of the requirements:
+```
+$ pip install requests
+```
+Finally, run app.py to test if the interface has been set up properly:
+```
+$ python app.py
+```
+Visit `http://127.0.0.1:5000/` or `localhost:5000/` to view the project.
