@@ -43,7 +43,7 @@ You should notice your terminal prompt now begins with `(metpetdb)`.
 `python app.py`
 14. Go to http://localhost:5000/ to make sure the interface is running.  You're done!
 
-### Production
+### Production Deployment & Redeployment
 
 Section under construction, deployment uses nginx and uwsgi.
 
